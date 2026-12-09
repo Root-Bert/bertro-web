@@ -44,21 +44,75 @@
         background-image: radial-gradient(rgb(var(--ink) / 0.14) 1px, transparent 1.2px);
         background-size: 22px 22px;
       }
+      .mark {
+        display: block;
+        width: 34px;
+        height: 40px;
+        margin: 0 auto 12px;
+        color: rgb(var(--ink));
+      }
       h1 {
         font-size: 20px;
         font-weight: 600;
       }
-      p {
-        color: rgb(var(--ink) / 0.6);
+      .home {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 8px 12px 8px 16px;
+        border-radius: 999px;
+        background: rgb(var(--ink) / 0.06);
+        box-shadow: inset 0 0 0 1px rgb(var(--ink) / 0.1);
+        color: rgb(var(--ink) / 0.8);
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          background 150ms ease,
+          color 150ms ease;
       }
-      a {
-        color: rgb(var(--ink) / 0.9);
+      .home:hover,
+      .home:focus-visible {
+        background: rgb(var(--ink) / 0.1);
+        color: rgb(var(--ink) / 0.95);
+      }
+      .home svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 150ms ease;
+      }
+      .home:hover svg {
+        transform: translate(2px, -2px);
       }
     </style>
   </head>
   <body>
+    <!-- Bertro's mark, as on the main page: the back box at 50 %, the front one at 90 %, in the text colour. -->
+    <svg class="mark" viewBox="0 0 215 253" role="img" aria-label="Bertro">
+      <path
+        fill="currentColor"
+        fill-opacity=".5"
+        d="M135.269 0C153.15 0 167.645 14.496 167.646 32.377V87.015C167.646 104.896 153.15 119.392 135.269 119.392H32.377C23.23 119.393 14.807 122.488 8.095 127.687C3.624 127.686 0 124.062 0 119.592V32.377C0 14.496 14.496 0 32.377 0H135.269Z"
+      />
+      <path
+        fill="currentColor"
+        fill-opacity=".9"
+        d="M0 159.086C0 141.205 14.496 126.709 32.377 126.709H182.553C200.435 126.709 214.93 141.205 214.93 159.086V220.482C214.93 238.364 200.435 252.859 182.553 252.859H8.094C3.624 252.859 0 249.235 0 244.765V159.086Z"
+      />
+    </svg>
     <h1>Diese Seite gibt es nicht.</h1>
-    <p><a href="/">Zu bertro.dev</a></p>
+    <!-- Icon: Phosphor „ArrowUpRight“ (regular), like the main page's Phosphor „Translate“. -->
+    <p>
+      <a class="home" href="/">
+        <span>Zu bertro.dev</span>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path
+            d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"
+          />
+        </svg>
+      </a>
+    </p>
     <script>
       // Same choice as the main page: the visitor's, else the browser's.
       (() => {
@@ -74,7 +128,7 @@
         document.documentElement.lang = 'en';
         document.title = 'Not found – Robert Hofmann';
         document.querySelector('h1').textContent = 'This page does not exist.';
-        document.querySelector('a').textContent = 'To bertro.dev';
+        document.querySelector('.home span').textContent = 'To bertro.dev';
       })();
     </script>
   </body>
