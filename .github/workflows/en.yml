@@ -1,5 +1,5 @@
-# en/index.html is made from index.html: a red check here means it was not made again.
-name: English page up to date
+# en/index.html and sitemap.xml are made from index.html: a red check here means they were not made again.
+name: English page and sitemap up to date
 on: [push, pull_request]
 jobs:
   check:

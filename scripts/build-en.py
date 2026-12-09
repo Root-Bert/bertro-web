@@ -4,9 +4,14 @@
 In index.html every `data-en="…"` is its element's English text and every `data-en-<attr>="…"`
 the English value of `<attr>`. The structured data (JSON-LD) gets its few English words here.
 
-    python3 scripts/build-en.py           write en/index.html
-    python3 scripts/build-en.py --check   fail if en/index.html is not what index.html makes
+It also keeps sitemap.xml's <lastmod> right: next to each one is a fingerprint of the page as
+served, and when a page no longer matches its fingerprint its <lastmod> becomes today.
+
+    python3 scripts/build-en.py           write en/index.html, update sitemap.xml
+    python3 scripts/build-en.py --check   fail if either is not what index.html makes
 """
+import datetime
+import hashlib
 import pathlib
 import re
 import sys
@@ -14,6 +19,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'index.html'
 TARGET = ROOT / 'en' / 'index.html'
+SITEMAP = ROOT / 'sitemap.xml'
+DE_URL = 'https://bertro.dev/'
+EN_URL = 'https://bertro.dev/en/'
 
 # The structured data's German, in English.
 JSON_LD = {
@@ -71,16 +79,50 @@ def build(source: str) -> str:
     return page
 
 
+def fingerprint(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def sitemap(source: str, pages: dict, today: str) -> str:
+    """sitemap.xml with each page's fingerprint, and today as <lastmod> where it changed."""
+    for url, data in pages.items():
+        entry = re.compile(
+            r'(<loc>' + re.escape(url) + r'</loc>\s*<lastmod>)([\d-]+)(</lastmod>)( <!-- sha256 (\w+) -->)?'
+        )
+        found = entry.findall(source)
+        if len(found) != 1:
+            raise SystemExit(f'not exactly one <loc> with <lastmod> in sitemap.xml: {url}')
+        stored = found[0][4]
+        new = fingerprint(data)
+
+        def update(match):
+            # No fingerprint yet: record it, keep the date.
+            date = today if stored and stored != new else match.group(2)
+            return f'{match.group(1)}{date}{match.group(3)} <!-- sha256 {new} -->'
+
+        source = entry.sub(update, source)
+    return source
+
+
 def main():
     page = build(SOURCE.read_text())
+    pages = {DE_URL: SOURCE.read_bytes(), EN_URL: page.encode()}
+    current = SITEMAP.read_text()
     if '--check' in sys.argv:
         if not TARGET.exists() or TARGET.read_text() != page:
             sys.exit('en/index.html is out of date: run python3 scripts/build-en.py')
-        print('en/index.html is up to date')
+        # A changed page changes the sitemap only through its fingerprint; the date never matters here.
+        if sitemap(current, pages, today='') != current:
+            sys.exit('sitemap.xml is out of date: run python3 scripts/build-en.py')
+        print('en/index.html and sitemap.xml are up to date')
         return
     TARGET.parent.mkdir(exist_ok=True)
     TARGET.write_text(page)
     print(f'wrote {TARGET.relative_to(ROOT)}')
+    updated = sitemap(current, pages, today=datetime.date.today().isoformat())
+    if updated != current:
+        SITEMAP.write_text(updated)
+        print(f'wrote {SITEMAP.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

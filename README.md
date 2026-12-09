@@ -7,4 +7,4 @@ Personal website of Robert Hofmann, full-stack developer in Berlin:
 - [GitHub](https://github.com/Root-Bert)
 
 Plain HTML on GitHub Pages. Edit `index.html` (German, English in `data-en`), then run
-`python3 scripts/build-en.py` to write `en/index.html`.
+`python3 scripts/build-en.py` to write `en/index.html` and update `<lastmod>` in `sitemap.xml`.

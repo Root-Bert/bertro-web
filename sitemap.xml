@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bertro.dev/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09</lastmod> <!-- sha256 9f23e503a4c20f98 -->
     <xhtml:link rel="alternate" hreflang="de" href="https://bertro.dev/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://bertro.dev/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bertro.dev/" />
   </url>
   <url>
     <loc>https://bertro.dev/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09</lastmod> <!-- sha256 38edab0392174da2 -->
     <xhtml:link rel="alternate" hreflang="de" href="https://bertro.dev/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://bertro.dev/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bertro.dev/" />
