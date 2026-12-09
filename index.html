@@ -1,30 +1,44 @@
 <!doctype html>
-<html lang="de">
+<!-- The German page. en/index.html is made from it by scripts/build-en.py: every `data-en` is the
+     element's English text, every `data-en-<attribute>` the attribute's English value. -->
+<html lang="de" data-en-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Robert Hofmann, Full-Stack-Entwickler in Berlin</title>
+    <title data-en="Robert Hofmann, full-stack developer in Berlin">
+      Robert Hofmann, Full-Stack-Entwickler in Berlin
+    </title>
     <meta
       name="description"
       content="Robert Hofmann, Full-Stack-Entwickler in Berlin: gestaltet und baut Software, die den Menschen als Benutzer in den Mittelpunkt stellt."
+      data-en-content="Robert Hofmann, full-stack developer in Berlin: designs and builds software that puts the people who use it at the centre."
     />
     <meta name="author" content="Robert Hofmann" />
-    <link rel="canonical" href="https://bertro.dev/" />
+    <link rel="canonical" href="https://bertro.dev/" data-en-href="https://bertro.dev/en/" />
+    <!-- The same page in both languages, for search engines; anyone else starts with German. -->
+    <link rel="alternate" hreflang="de" href="https://bertro.dev/" />
+    <link rel="alternate" hreflang="en" href="https://bertro.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://bertro.dev/" />
     <!-- Link previews (LinkedIn, mail, Slack): name and role, the sentence, the photo. -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Bertro" />
-    <meta property="og:url" content="https://bertro.dev/" />
-    <meta property="og:title" content="Robert Hofmann, Full-Stack-Entwickler in Berlin" />
+    <meta property="og:url" content="https://bertro.dev/" data-en-content="https://bertro.dev/en/" />
+    <meta
+      property="og:title"
+      content="Robert Hofmann, Full-Stack-Entwickler in Berlin"
+      data-en-content="Robert Hofmann, full-stack developer in Berlin"
+    />
     <meta
       property="og:description"
       content="Ich gestalte und baue Software, die den Menschen als Benutzer in den Mittelpunkt stellt."
+      data-en-content="I design and build software that puts the people who use it at the centre."
     />
     <meta property="og:image" content="https://bertro.dev/assets/robert.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
     <meta property="og:image:alt" content="Robert Hofmann" />
-    <meta property="og:locale" content="de_DE" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="de_DE" data-en-content="en_US" />
+    <meta property="og:locale:alternate" content="en_US" data-en-content="de_DE" />
     <meta property="profile:first_name" content="Robert" />
     <meta property="profile:last_name" content="Hofmann" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -94,25 +108,25 @@
       }
     </script>
     <meta name="color-scheme" content="dark light" />
-    <!-- Language before the first paint: the visitor's choice (footer button), else the browser's;
-         German unless it asks for something other than German. The texts follow at the end of body. -->
+    <!-- The page in the visitor's language: their choice (footer link), else their browser's,
+         German unless it asks for something other than German. Search engines stay where they are
+         (each page is theirs, hreflang links them). Runs before the first paint. -->
     <script>
       (() => {
+        if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck/i.test(navigator.userAgent)) {
+          return;
+        }
         let lang = null;
         try {
           lang = localStorage.getItem('lang');
         } catch {}
-        // Search engines render the page with an English browser: they keep the German the page
-        // declares (lang, canonical), people get their browser's language.
-        const crawler = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck/i.test(
-          navigator.userAgent,
-        );
-        if (crawler) lang = 'de';
-        else if (lang !== 'de' && lang !== 'en') {
+        if (lang !== 'de' && lang !== 'en') {
           const asked = navigator.languages?.[0] ?? navigator.language ?? 'de';
           lang = asked.toLowerCase().startsWith('de') ? 'de' : 'en';
         }
-        document.documentElement.lang = lang;
+        if (lang !== document.documentElement.lang) {
+          location.replace((lang === 'en' ? '/en/' : '/') + location.hash);
+        }
       })();
     </script>
     <!-- Two files, picked by the link's media: Safari ignores a media query inside the SVG, draws
@@ -445,31 +459,15 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 0;
-        border: 0;
-        background: none;
-        font: inherit;
-        color: rgb(var(--ink) / 0.5);
-        cursor: pointer;
-        transition: color 150ms ease;
-      }
-      .lang:hover {
-        color: rgb(var(--ink) / 0.95);
       }
       .lang svg {
         width: 16px;
         height: 16px;
       }
-      /* Switching the language fades the page out and in again. */
-      main {
-        transition: opacity 150ms ease;
-      }
-      main.switching {
-        opacity: 0;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        main {
-          transition: none;
+      /* Going to the other language cross-fades the two pages (where the browser can). */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
         }
       }
       /* Desktop: the Lebenslauf scrolls on the left while the intro and the projects stay on the right. */
@@ -588,7 +586,7 @@
             Services im Backend. In meiner freien Zeit baue ich eigene Produkte, von der Idee bis
             zum Betrieb, und mache sie als Open Source für alle nutzbar.
           </p>
-          <nav class="contact" aria-label="Kontakt" data-en-label="Contact">
+          <nav class="contact" aria-label="Kontakt" data-en-aria-label="Contact">
             <a href="https://www.linkedin.com/in/ro-bert-hofmann">LinkedIn</a>
             <a href="https://github.com/Root-Bert">GitHub</a>
           </nav>
@@ -784,7 +782,7 @@
 
       <footer>
         <!-- Bertro's horizontal wordmark (Figma Brand Guide, "Bertro / Horizontal Dark"), in the text colour. -->
-        <a class="wordmark" href="/" aria-label="Bertro">
+        <a class="wordmark" href="/" data-en-href="/en/" aria-label="Bertro">
           <svg viewBox="0 0 304 88" aria-hidden="true">
             <path
               fill="currentColor"
@@ -803,66 +801,33 @@
             />
           </svg>
         </a>
-        <!-- Deutsch ↔ English; it names the language it switches to. Icon: Phosphor „Translate“ (regular). -->
-        <button class="lang" type="button">
+        <!-- To the other language, named in it. Icon: Phosphor „Translate“ (regular). -->
+        <a
+          class="lang"
+          href="/en/"
+          data-en-href="/"
+          hreflang="en"
+          data-en-hreflang="de"
+          lang="en"
+          data-en-lang="de"
+        >
           <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
             <path
               d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"
             />
           </svg>
-          <span lang="en">English</span>
-        </button>
+          <span data-en="Deutsch">English</span>
+        </a>
         <span>Berlin</span>
       </footer>
     </main>
     <script>
-      // German is in the page; every text with `data-en` has its English beside it. The head picked
-      // the language; the button switches it and remembers the choice.
-      (() => {
-        const head = {
-          de: {
-            title: document.title,
-            description: document.querySelector('meta[name=description]').content,
-          },
-          en: {
-            title: 'Robert Hofmann, full-stack developer in Berlin',
-            description:
-              'Robert Hofmann, full-stack developer in Berlin: designs and builds software that puts the people who use it at the centre.',
-          },
-        };
-        const button = document.querySelector('.lang');
-        const show = (lang) => {
-          document.documentElement.lang = lang;
-          for (const el of document.querySelectorAll('[data-en]')) {
-            el.dataset.de ??= el.textContent.trim().replace(/\s+/g, ' ');
-            el.textContent = lang === 'en' ? el.dataset.en : el.dataset.de;
-          }
-          for (const el of document.querySelectorAll('[data-en-label]')) {
-            el.dataset.deLabel ??= el.getAttribute('aria-label');
-            el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : el.dataset.deLabel);
-          }
-          document.title = head[lang].title;
-          document.querySelector('meta[name=description]').content = head[lang].description;
-          const other = lang === 'en' ? 'de' : 'en';
-          button.lastElementChild.lang = other;
-          button.lastElementChild.textContent = other === 'en' ? 'English' : 'Deutsch';
-        };
-        if (document.documentElement.lang === 'en') show('en');
-        const main = document.querySelector('main');
-        const still = matchMedia('(prefers-reduced-motion: reduce)');
-        button.addEventListener('click', () => {
-          const lang = document.documentElement.lang === 'en' ? 'de' : 'en';
-          try {
-            localStorage.setItem('lang', lang);
-          } catch {}
-          if (still.matches) return show(lang);
-          main.classList.add('switching');
-          setTimeout(() => {
-            show(lang);
-            main.classList.remove('switching');
-          }, 150);
-        });
-      })();
+      // The language chosen here is the one of the next visit too (head script).
+      document.querySelector('.lang').addEventListener('click', (event) => {
+        try {
+          localStorage.setItem('lang', event.currentTarget.hreflang);
+        } catch {}
+      });
     </script>
   </body>
 </html>
