@@ -1,25 +1,37 @@
 # bertro-web
 
-My personal page at **[bertro.dev/me](https://bertro.dev/me/)**: one static HTML file and its
-assets in `me/`, no build.
+My personal page at **[bertro.dev](https://bertro.dev/)**: one static HTML file and its assets, no
+build.
 
 ```sh
-caddy file-server --root . --listen :8080   # http://localhost:8080/me/
+python3 -m http.server 8080   # http://localhost:8080/
 ```
 
-The page links to the rest of bertro.dev (`/impressum`, `/datenschutz`, `/slider/`), which comes
-from the website, so those links only work on the live domain.
+| Path         | What it is                                                 |
+| ------------ | ---------------------------------------------------------- |
+| `index.html` | The page                                                   |
+| `assets/`    | Photo, project icons, logo, Inter                          |
+| `me/`        | The old address `/me/`, forwards to `/`                    |
+| `404.html`   | What GitHub Pages shows for an address that does not exist |
+| `CNAME`      | The domain GitHub Pages serves the page at                 |
+| `.nojekyll`  | Files go out as they are, without Jekyll                   |
 
 ## Hosting
 
-A small Caddy container (`Dockerfile`, `Caddyfile`) in the stack of Slider on my server. The
-website's Caddy rules route `bertro.dev/me` to it, and the stack defines the `bertro-web` service.
-Every push to `main` runs `.github/workflows/deploy.yml`. It checks the Caddyfile, builds the
-image for the server's platform, copies this repository to `/opt/bertro-web` and runs
-`deploy.sh --load` there, which swaps only this container. Secrets: `DEPLOY_HOST`,
-`DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`.
+GitHub Pages, published from `main` (root): every push to `main` is live about a minute later.
+
+Set up once:
+
+1. GitHub → Settings → Pages → Source „Deploy from a branch", branch `main`, folder `/ (root)`.
+   The custom domain `bertro.dev` comes from `CNAME`.
+2. Cloudflare DNS for `bertro.dev`, all **DNS only** (grey cloud):
+   - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+     `2606:50c0:8003::153`
+   - `CNAME` `www` → `root-bert.github.io`
+3. Once GitHub shows the certificate: Settings → Pages → „Enforce HTTPS".
 
 ## License
 
-All rights reserved: texts, photo and logos are mine. Inter (`me/assets/inter.woff2`) is under the
+All rights reserved: texts, photo and logos are mine. Inter (`assets/inter.woff2`) is under the
 SIL Open Font License.
