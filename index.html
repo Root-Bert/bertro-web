@@ -44,6 +44,21 @@
       }
     </script>
     <meta name="color-scheme" content="dark light" />
+    <!-- Language before the first paint: the visitor's choice (footer button), else the browser's;
+         German unless it asks for something other than German. The texts follow at the end of body. -->
+    <script>
+      (() => {
+        let lang = null;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'de' && lang !== 'en') {
+          const asked = navigator.languages?.[0] ?? navigator.language ?? 'de';
+          lang = asked.toLowerCase().startsWith('de') ? 'de' : 'en';
+        }
+        document.documentElement.lang = lang;
+      })();
+    </script>
     <!-- Two files, picked by the link's media: Safari ignores a media query inside the SVG, draws
          the mark black and puts a light plate behind it. -->
     <link
@@ -178,6 +193,12 @@
         display: block;
         font-size: 15px;
         color: rgb(var(--ink) / 0.6);
+      }
+      /* A part of such a line (a translated word beside a link) stays in the line. */
+      .cv div > span span:not(.grade) {
+        display: inline;
+        font-size: inherit;
+        color: inherit;
       }
       .cv div a {
         color: inherit;
@@ -364,6 +385,37 @@
       footer a {
         color: rgb(var(--ink) / 0.5);
       }
+      .lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: rgb(var(--ink) / 0.5);
+        cursor: pointer;
+        transition: color 150ms ease;
+      }
+      .lang:hover {
+        color: rgb(var(--ink) / 0.95);
+      }
+      .lang svg {
+        width: 16px;
+        height: 16px;
+      }
+      /* Switching the language fades the page out and in again. */
+      main {
+        transition: opacity 150ms ease;
+      }
+      main.switching {
+        opacity: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        main {
+          transition: none;
+        }
+      }
       /* Desktop: the Lebenslauf scrolls on the left while the intro and the projects stay on the right. */
       @media (min-width: 960px) {
         main {
@@ -435,6 +487,9 @@
         footer {
           order: 2;
         }
+        .lang {
+          display: none;
+        }
       }
       /* Phones: the date goes small above the title, so the title gets the whole row; the photo
          column narrows so the role fits beside it. */
@@ -461,29 +516,37 @@
     <main>
       <div class="side">
         <header class="intro">
-          <p class="lead">
+          <p
+            class="lead"
+            data-en="I design and build software that puts the people who use it at the centre."
+          >
             Ich gestalte und baue Software, die den Menschen als Benutzer in den Mittelpunkt stellt.
           </p>
-          <p class="story">
+          <p
+            class="story"
+            data-en="I am an industrial engineer specialising in information and communication systems and am studying for my master’s at TU Berlin. Since 2021 I have been working at Sourcepark as a full-stack developer, from the frontend of a large B2B application to highly distributed services in the backend. In my spare time I build products of my own, from the idea to running them, and make them open source for everyone to use."
+          >
             Ich bin Wirtschaftsingenieur mit Schwerpunkt Informations- und Kommunikationssysteme und
             studiere im Master an der TU Berlin. Seit 2021 arbeite ich bei Sourcepark als
             Full-Stack-Entwickler, vom Frontend einer großen B2B-Anwendung bis zu hochverteilten
             Services im Backend. In meiner freien Zeit baue ich eigene Produkte, von der Idee bis
             zum Betrieb, und mache sie als Open Source für alle nutzbar.
           </p>
-          <nav class="contact" aria-label="Kontakt">
+          <nav class="contact" aria-label="Kontakt" data-en-label="Contact">
             <a href="https://www.linkedin.com/in/ro-bert-hofmann">LinkedIn</a>
             <a href="https://github.com/Root-Bert">GitHub</a>
           </nav>
         </header>
 
-        <h2>Woran ich arbeite</h2>
+        <h2 data-en="What I’m working on">Woran ich arbeite</h2>
         <div class="projects">
           <article class="card">
             <img src="/assets/eigen.svg" alt="" />
             <div>
               <h3><a href="https://eigen-platform.com">Eigen</a></h3>
-              <p>
+              <p
+                data-en="A platform for teams on their own server: office, mail and AI, installed with one command."
+              >
                 Eine Plattform für Teams auf dem eigenen Server: Office, Mail und KI, mit einem
                 Befehl installiert.
               </p>
@@ -496,7 +559,9 @@
             <img src="/assets/slides2pdf.png" alt="" />
             <div>
               <h3><a href="https://www.raycast.com/bertro/slides2pdf">Slides2PDF</a></h3>
-              <p>
+              <p
+                data-en="A Raycast extension that turns slides, documents and spreadsheets into PDFs. Everything stays on your own Mac, nothing goes to a cloud."
+              >
                 Eine Raycast-Erweiterung, die Folien, Dokumente und Tabellen zu PDFs macht. Alles
                 auf dem eigenen Mac, nichts geht in eine Cloud.
               </p>
@@ -531,16 +596,20 @@
             </svg>
             <div>
               <h1>Robert Hofmann</h1>
-              <p class="role">Full-Stack-Entwickler in Berlin</p>
+              <p class="role" data-en="Full-stack developer in Berlin">Full-Stack-Entwickler in Berlin</p>
             </div>
           </div>
         </div>
-        <h2>Beruf</h2>
+        <h2 data-en="Work">Beruf</h2>
         <ol class="cv">
           <li>
-            <div><b>Full-Stack-Entwickler</b><span>Sourcepark GmbH, Berlin</span></div>
-            <time>seit November 2021</time>
-            <p>
+            <div>
+              <b data-en="Full-stack developer">Full-Stack-Entwickler</b><span><a href="https://sourcepark.de">Sourcepark GmbH</a>, Berlin</span>
+            </div>
+            <time data-en="since November 2021">seit November 2021</time>
+            <p
+              data-en="Frontend and design of a large B2B web application, highly distributed services in the backend, an OCR system that reads vehicle registration documents, end-to-end tests and a dashboard for a component library."
+            >
               Frontend und Design einer großen B2B-Webanwendung, hochverteilte Services im Backend,
               ein OCR-System zur Fahrzeugscheinerkennung, End-to-End-Tests und ein Dashboard für
               eine Komponentenbibliothek.
@@ -548,71 +617,90 @@
           </li>
         </ol>
 
-        <h2>Studium</h2>
+        <h2 data-en="Education">Studium</h2>
         <ol class="cv">
           <li>
             <div>
-              <b>M.Sc. Wirtschaftsingenieurwesen</b
-              ><span>TU Berlin, Informations- und Kommunikationssysteme</span
+              <b data-en="M.Sc. Industrial Engineering and Management">M.Sc. Wirtschaftsingenieurwesen</b
+              ><span
+                ><a href="https://www.tu.berlin">TU Berlin</a>,
+                <span data-en="Information and Communication Systems"
+                  >Informations- und Kommunikationssysteme</span
+                ></span
               ><span class="grades"
-                ><span class="grade"><b>1,6</b> aktueller Schnitt</span></span
+                ><span class="grade"
+                  ><b data-en="1.6">1,6</b> <span data-en="current average">aktueller Schnitt</span></span
+                ></span
               >
             </div>
-            <time>seit April 2023</time>
+            <time data-en="since April 2023">seit April 2023</time>
           </li>
           <li>
             <div>
-              <b>Austausch, Global Environmental Studies</b><span>Sophia University, Tokio</span>
+              <b data-en="Exchange, Global Environmental Studies">Austausch, Global Environmental Studies</b
+              ><span
+                ><a href="https://www.sophia.ac.jp/eng/">Sophia University</a>,
+                <span data-en="Tokyo">Tokio</span></span
+              >
             </div>
-            <time>April bis August 2024</time>
+            <time data-en="April to August 2024">April bis August 2024</time>
           </li>
           <li>
             <div>
-              <b>B.Sc. Wirtschaftsingenieurwesen</b
-              ><span>TU Berlin, Informations- und Kommunikationssysteme</span
+              <b data-en="B.Sc. Industrial Engineering and Management">B.Sc. Wirtschaftsingenieurwesen</b
+              ><span
+                ><a href="https://www.tu.berlin">TU Berlin</a>,
+                <span data-en="Information and Communication Systems"
+                  >Informations- und Kommunikationssysteme</span
+                ></span
               ><span class="grades"
-                ><span class="grade"><b>1,5</b> Abschlussnote</span
-                ><span class="grade"><b>Top 8,8 %</b></span></span
+                ><span class="grade"
+                  ><b data-en="1.5">1,5</b> <span data-en="final grade">Abschlussnote</span></span
+                ><span class="grade"><b data-en="Top 8.8 %">Top 8,8 %</b></span></span
               >
             </div>
-            <time>Oktober 2019 bis September 2023</time>
+            <time data-en="October 2019 to September 2023">Oktober 2019 bis September 2023</time>
           </li>
         </ol>
 
-        <h2>Engagement</h2>
+        <h2 data-en="Volunteering">Engagement</h2>
         <ol class="cv">
           <li>
             <div>
-              <b>Vorstandsvorsitzender</b
+              <b data-en="Chair of the board">Vorstandsvorsitzender</b
               ><span><a href="https://cct-ev.de">Company Consulting Team</a>, Berlin</span>
             </div>
-            <time>Oktober 2025 bis Oktober 2026</time>
-            <p>
+            <time data-en="October 2025 to October 2026">Oktober 2025 bis Oktober 2026</time>
+            <p
+              data-en="Project organisation, stakeholder management, recruiting and keeping in touch with the members."
+            >
               Projektorganisation, Stakeholdermanagement, Recruiting und der Austausch mit den
               Mitgliedern.
             </p>
           </li>
           <li>
             <div>
-              <b>Mitglied</b
+              <b data-en="Member">Mitglied</b
               ><span
-                ><a href="https://cct-ev.de">Company Consulting Team</a> und
-                <a href="https://juniter.de">JunITer</a>, Berlin</span
+                ><a href="https://cct-ev.de">Company Consulting Team</a>
+                <span data-en="and">und</span> <a href="https://juniter.de">JunITer</a>, Berlin</span
               >
             </div>
-            <time>seit November 2024</time>
-            <p>
+            <time data-en="since November 2024">seit November 2024</time>
+            <p
+              data-en="Played a key part in building the Portal, the internal tool the association runs almost everything with. Also business continuity management to BSI 200-4 for the association."
+            >
               Maßgeblich am Portal mitentwickelt, dem internen Werkzeug, mit dem der Verein fast
               alles verwaltet. Dazu Business Continuity Management nach BSI 200-4 für den Verein.
             </p>
           </li>
         </ol>
 
-        <h2>Kenntnisse</h2>
+        <h2 data-en="Skills">Kenntnisse</h2>
         <ol class="cv">
           <li>
             <div>
-              <b>Entwicklung</b
+              <b data-en="Development">Entwicklung</b
               ><span class="grades"
                 ><span class="grade">TypeScript</span><span class="grade">JavaScript</span
                 ><span class="grade">React</span><span class="grade">Vue</span
@@ -624,7 +712,10 @@
             </div>
           </li>
           <li>
-            <div><b>Sprachen</b><span>Deutsch Muttersprache, Englisch C1</span></div>
+            <div>
+              <b data-en="Languages">Sprachen</b
+              ><span data-en="German native, English C1">Deutsch Muttersprache, Englisch C1</span>
+            </div>
           </li>
         </ol>
       </div>
@@ -650,8 +741,66 @@
             />
           </svg>
         </a>
+        <!-- Deutsch ↔ English; it names the language it switches to. Icon: Phosphor „Translate“ (regular). -->
+        <button class="lang" type="button">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path
+              d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"
+            />
+          </svg>
+          <span lang="en">English</span>
+        </button>
         <span>Berlin</span>
       </footer>
     </main>
+    <script>
+      // German is in the page; every text with `data-en` has its English beside it. The head picked
+      // the language; the button switches it and remembers the choice.
+      (() => {
+        const head = {
+          de: {
+            title: document.title,
+            description: document.querySelector('meta[name=description]').content,
+          },
+          en: {
+            title: 'Robert Hofmann, full-stack developer in Berlin',
+            description:
+              'Robert Hofmann designs and builds software that puts the people who use it at the centre.',
+          },
+        };
+        const button = document.querySelector('.lang');
+        const show = (lang) => {
+          document.documentElement.lang = lang;
+          for (const el of document.querySelectorAll('[data-en]')) {
+            el.dataset.de ??= el.textContent.trim().replace(/\s+/g, ' ');
+            el.textContent = lang === 'en' ? el.dataset.en : el.dataset.de;
+          }
+          for (const el of document.querySelectorAll('[data-en-label]')) {
+            el.dataset.deLabel ??= el.getAttribute('aria-label');
+            el.setAttribute('aria-label', lang === 'en' ? el.dataset.enLabel : el.dataset.deLabel);
+          }
+          document.title = head[lang].title;
+          document.querySelector('meta[name=description]').content = head[lang].description;
+          const other = lang === 'en' ? 'de' : 'en';
+          button.lastElementChild.lang = other;
+          button.lastElementChild.textContent = other === 'en' ? 'English' : 'Deutsch';
+        };
+        if (document.documentElement.lang === 'en') show('en');
+        const main = document.querySelector('main');
+        const still = matchMedia('(prefers-reduced-motion: reduce)');
+        button.addEventListener('click', () => {
+          const lang = document.documentElement.lang === 'en' ? 'de' : 'en';
+          try {
+            localStorage.setItem('lang', lang);
+          } catch {}
+          if (still.matches) return show(lang);
+          main.classList.add('switching');
+          setTimeout(() => {
+            show(lang);
+            main.classList.remove('switching');
+          }, 150);
+        });
+      })();
+    </script>
   </body>
 </html>

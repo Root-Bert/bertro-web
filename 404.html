@@ -59,5 +59,23 @@
   <body>
     <h1>Diese Seite gibt es nicht.</h1>
     <p><a href="/">Zu bertro.dev</a></p>
+    <script>
+      // Same choice as the main page: the visitor's, else the browser's.
+      (() => {
+        let lang = null;
+        try {
+          lang = localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'de' && lang !== 'en') {
+          const asked = navigator.languages?.[0] ?? navigator.language ?? 'de';
+          lang = asked.toLowerCase().startsWith('de') ? 'de' : 'en';
+        }
+        if (lang !== 'en') return;
+        document.documentElement.lang = 'en';
+        document.title = 'Not found – Robert Hofmann';
+        document.querySelector('h1').textContent = 'This page does not exist.';
+        document.querySelector('a').textContent = 'To bertro.dev';
+      })();
+    </script>
   </body>
 </html>
