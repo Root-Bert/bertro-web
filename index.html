@@ -6,11 +6,13 @@
     <title>Robert Hofmann, Full-Stack-Entwickler in Berlin</title>
     <meta
       name="description"
-      content="Robert Hofmann gestaltet und baut Software, die den Menschen als Benutzer in den Mittelpunkt stellt."
+      content="Robert Hofmann, Full-Stack-Entwickler in Berlin: gestaltet und baut Software, die den Menschen als Benutzer in den Mittelpunkt stellt."
     />
+    <meta name="author" content="Robert Hofmann" />
     <link rel="canonical" href="https://bertro.dev/" />
     <!-- Link previews (LinkedIn, mail, Slack): name and role, the sentence, the photo. -->
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Bertro" />
     <meta property="og:url" content="https://bertro.dev/" />
     <meta property="og:title" content="Robert Hofmann, Full-Stack-Entwickler in Berlin" />
     <meta
@@ -20,27 +22,75 @@
     <meta property="og:image" content="https://bertro.dev/assets/robert.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Robert Hofmann" />
     <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="profile:first_name" content="Robert" />
     <meta property="profile:last_name" content="Hofmann" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- For search engines: a profile page about one person (schema.org ProfilePage). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Robert Hofmann",
+        "@type": "ProfilePage",
         "url": "https://bertro.dev/",
-        "image": "https://bertro.dev/assets/robert.jpg",
-        "jobTitle": "Full-Stack-Entwickler",
-        "worksFor": { "@type": "Organization", "name": "Sourcepark GmbH" },
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Technische Universität Berlin" },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Berlin",
-          "addressCountry": "DE"
-        },
-        "knowsLanguage": ["de", "en"],
-        "sameAs": ["https://www.linkedin.com/in/ro-bert-hofmann", "https://github.com/Root-Bert"]
+        "inLanguage": "de",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://bertro.dev/#person",
+          "name": "Robert Hofmann",
+          "alternateName": "Bertro",
+          "url": "https://bertro.dev/",
+          "image": "https://bertro.dev/assets/robert.jpg",
+          "description": "Full-Stack-Entwickler in Berlin. Gestaltet und baut Software, die den Menschen als Benutzer in den Mittelpunkt stellt.",
+          "jobTitle": "Full-Stack-Entwickler",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Sourcepark GmbH",
+            "url": "https://sourcepark.de"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Technische Universität Berlin",
+              "url": "https://www.tu.berlin"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Sophia University",
+              "url": "https://www.sophia.ac.jp/eng/"
+            }
+          ],
+          "memberOf": [
+            { "@type": "Organization", "name": "Company Consulting Team", "url": "https://cct-ev.de" },
+            { "@type": "Organization", "name": "JunITer", "url": "https://juniter.de" }
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Berlin",
+            "addressCountry": "DE"
+          },
+          "knowsLanguage": ["de", "en"],
+          "knowsAbout": [
+            "TypeScript",
+            "JavaScript",
+            "React",
+            "Vue",
+            "Nuxt",
+            "Java",
+            "Groovy",
+            "Grails",
+            "Python",
+            "Docker",
+            "Google Cloud",
+            "Firebase"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/ro-bert-hofmann",
+            "https://github.com/Root-Bert",
+            "https://www.raycast.com/bertro"
+          ]
+        }
       }
     </script>
     <meta name="color-scheme" content="dark light" />
@@ -52,7 +102,13 @@
         try {
           lang = localStorage.getItem('lang');
         } catch {}
-        if (lang !== 'de' && lang !== 'en') {
+        // Search engines render the page with an English browser: they keep the German the page
+        // declares (lang, canonical), people get their browser's language.
+        const crawler = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck/i.test(
+          navigator.userAgent,
+        );
+        if (crawler) lang = 'de';
+        else if (lang !== 'de' && lang !== 'en') {
           const asked = navigator.languages?.[0] ?? navigator.language ?? 'de';
           lang = asked.toLowerCase().startsWith('de') ? 'de' : 'en';
         }
@@ -541,7 +597,7 @@
         <h2 data-en="What I’m working on">Woran ich arbeite</h2>
         <div class="projects">
           <article class="card">
-            <img src="/assets/eigen.svg" alt="" />
+            <img src="/assets/eigen.svg" alt="" width="44" height="44" />
             <div>
               <h3><a href="https://eigen-platform.com">Eigen</a></h3>
               <p
@@ -556,7 +612,7 @@
             </div>
           </article>
           <article class="card">
-            <img src="/assets/slides2pdf.png" alt="" />
+            <img src="/assets/slides2pdf.png" alt="" width="44" height="44" loading="lazy" />
             <div>
               <h3><a href="https://www.raycast.com/bertro/slides2pdf">Slides2PDF</a></h3>
               <p
@@ -577,7 +633,13 @@
       <div class="content">
         <div class="top">
           <figure class="photo">
-            <img src="/assets/robert.jpg" alt="Robert Hofmann" width="1200" height="675" />
+            <img
+              src="/assets/robert.jpg"
+              alt="Robert Hofmann"
+              width="1200"
+              height="675"
+              fetchpriority="high"
+            />
           </figure>
           <!-- Bertro's mark (Figma "Slider", Brand Guide, "Bertro Logo"): two comment boxes, the back
            one at 50 %, the front one at 90 %, in the text colour. -->
@@ -765,7 +827,7 @@
           en: {
             title: 'Robert Hofmann, full-stack developer in Berlin',
             description:
-              'Robert Hofmann designs and builds software that puts the people who use it at the centre.',
+              'Robert Hofmann, full-stack developer in Berlin: designs and builds software that puts the people who use it at the centre.',
           },
         };
         const button = document.querySelector('.lang');
